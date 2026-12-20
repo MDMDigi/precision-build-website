@@ -1,106 +1,105 @@
 import React from "react";
 
-// Import the 38 customer logo images
-import acg_pharma from "@/assets/clients/acg_pharma.png";
-import al_can_exports from "@/assets/clients/al_can_exports.png";
-import bioaspire from "@/assets/clients/bioaspire.png";
-import cybernetik from "@/assets/clients/cybernetik.png";
-import diam_display from "@/assets/clients/diam_display.png";
-import difacto from "@/assets/clients/difacto.png";
-import gmm_pfaudler from "@/assets/clients/gmm_pfaudler.png";
-import gansons from "@/assets/clients/gansons.png";
-import gopalan_aerospace from "@/assets/clients/gopalan_aerospace.png";
-import griffyn from "@/assets/clients/griffyn.png";
-import gurukrupa_bellows from "@/assets/clients/gurukrupa_bellows.png";
-import indian_oil_logo from "@/assets/clients/indian_oil_logo.png";
-import indo_mim from "@/assets/clients/indo_mim.png";
-import jk_industries from "@/assets/clients/jk_industries.png";
-import kgn_industries from "@/assets/clients/kgn_industries.png";
-import kspg_logo from "@/assets/clients/kspg_logo.svg";
-import l_t from "@/assets/clients/l_t.png";
-import metal_forms from "@/assets/clients/metal_forms.png";
-import new_bio_scientific from "@/assets/clients/new_bio_scientific.png";
-import nutech from "@/assets/clients/nutech.png";
-import primesol from "@/assets/clients/primesol.png";
-import reliable_auto from "@/assets/clients/reliable_auto.png";
-import s2_engg from "@/assets/clients/s2_engg.png";
-import sk_pharma from "@/assets/clients/sk_pharma.png";
-import scutes_india from "@/assets/clients/scutes_india.png";
-import standard_glass from "@/assets/clients/standard_glass.png";
-import sudhir_auto from "@/assets/clients/sudhir_auto.png";
-import surya from "@/assets/clients/surya.png";
-import vulkan from "@/assets/clients/vulkan.png";
-import watermass from "@/assets/clients/watermass.png";
-import cn_water_logo from "@/assets/clients/cn_water_logo.png";
-import elitescreens_logo from "@/assets/clients/elitescreens_logo.png";
-import essem_industries from "@/assets/clients/essem_industries.png";
-import fermexsolutions_logo from "@/assets/clients/fermexsolutions_logo.png";
-import magtech from "@/assets/clients/magtech.png";
-import mapsons_process_equipment_pvt_ltd_logo from "@/assets/clients/mapsons_process_equipment_pvt_ltd_logo.png";
-import quadra_logo from "@/assets/clients/quadra_logo.png";
-import saan_engineers_pvt_ltd_logo from "@/assets/clients/saan_engineers_pvt_ltd_logo.png";
+// Import the 38 customer logo images (clean WebP/SVG filenames)
+import acgLogo from "@/assets/clients/acg-logo.webp";
+import alCanExportsLogo from "@/assets/clients/al-can-exports-logo.webp";
+import bioaspireLogo from "@/assets/clients/bioaspire-logo.webp";
+import cybernetikLogo from "@/assets/clients/cybernetik-logo.webp";
+import diamDisplayLogo from "@/assets/clients/diam-display-logo.webp";
+import difactoLogo from "@/assets/clients/difacto-logo.webp";
+import gmmPfaudlerLogo from "@/assets/clients/gmm-pfaudler-logo.webp";
+import gansonsLogo from "@/assets/clients/gansons-logo.webp";
+import gopalanAerospaceLogo from "@/assets/clients/gopalan-aerospace-logo.webp";
+import griffynLogo from "@/assets/clients/griffyn-logo.webp";
+import gurukrupaBellowsLogo from "@/assets/clients/gurukrupa-bellows-logo.webp";
+import indianOilLogo from "@/assets/clients/indian-oil-logo.webp";
+import indoMimLogo from "@/assets/clients/indo-mim-logo.webp";
+import jkIndustriesLogo from "@/assets/clients/jk-industries-logo.webp";
+import kgnIndustriesLogo from "@/assets/clients/kgn-industries-logo.webp";
+import kspgLogo from "@/assets/clients/kspg-logo.svg";
+import ltLogo from "@/assets/clients/lt-logo.webp";
+import metalFormsLogo from "@/assets/clients/metal-forms-logo.webp";
+import newBioScientificLogo from "@/assets/clients/new-bio-scientific-logo.webp";
+import nutechLogo from "@/assets/clients/nutech-logo.webp";
+import primesolLogo from "@/assets/clients/primesol-logo.webp";
+import reliableLogo from "@/assets/clients/reliable-logo.webp";
+import s2EnggLogo from "@/assets/clients/s2-engg-logo.webp";
+import skPharmaLogo from "@/assets/clients/sk-pharma-logo.webp";
+import scutesIndiaLogo from "@/assets/clients/scutes-india-logo.webp";
+import standardGlassLogo from "@/assets/clients/standard-glass-logo.webp";
+import sudhirAutoLogo from "@/assets/clients/sudhir-auto-logo.webp";
+import suryaLogo from "@/assets/clients/surya-logo.webp";
+import vulkanLogo from "@/assets/clients/vulkan-logo.webp";
+import watermassLogo from "@/assets/clients/watermass-logo.webp";
+import cnWaterLogo from "@/assets/clients/cn-water-logo.webp";
+import eliteScreensLogo from "@/assets/clients/elite-screens-logo.webp";
+import essemIndustriesLogo from "@/assets/clients/essem-industries-logo.webp";
+import fermexSolutionsLogo from "@/assets/clients/fermex-solutions-logo.webp";
+import magtechLogo from "@/assets/clients/magtech-logo.webp";
+import mapsonsProcessEquipmentLogo from "@/assets/clients/mapsons-process-equipment-logo.webp";
+import quadraLogo from "@/assets/clients/quadra-logo.webp";
+import saanEngineersLogo from "@/assets/clients/saan-engineers-logo.webp";
 
 // Row 1 Logos (19 items) - Scrolling Right-to-Left
 const ROW1_LOGOS = [
-  { name: "ACG Pharma", src: acg_pharma },
-  { name: "Al-Can Exports", src: al_can_exports },
-  { name: "Bioaspire", src: bioaspire },
-  { name: "Cybernetik", src: cybernetik },
-  { name: "Diam Display", src: diam_display },
-  { name: "Difacto", src: difacto },
-  { name: "GMM Pfaudler", src: gmm_pfaudler },
-  { name: "Gansons", src: gansons },
-  { name: "Gopalan Aerospace", src: gopalan_aerospace },
-  { name: "Griffyn", src: griffyn },
-  { name: "Gurukrupa Bellows", src: gurukrupa_bellows },
-  { name: "Indian Oil", src: indian_oil_logo },
-  { name: "Indo MIM", src: indo_mim },
-  { name: "J.K. Industries", src: jk_industries },
-  { name: "KGN Industries", src: kgn_industries },
-  { name: "KSPG", src: kspg_logo },
-  { name: "L&T", src: l_t },
-  { name: "Metal Forms", src: metal_forms },
-  { name: "New Bio Scientific", src: new_bio_scientific },
+  { name: "ACG", src: acgLogo, alt: "ACG logo, client of M.B. Finishing Technologies" },
+  { name: "Al-Can Exports", src: alCanExportsLogo, alt: "Al-Can Exports logo, polishing machine client" },
+  { name: "BioAspire", src: bioaspireLogo, alt: "BioAspire logo, polishing machine client" },
+  { name: "Cybernetik", src: cybernetikLogo, alt: "Cybernetik logo, client of M.B. Finishing Technologies" },
+  { name: "Diam Display", src: diamDisplayLogo, alt: "Diam Display logo, polishing machine client" },
+  { name: "Difacto", src: difactoLogo, alt: "Difacto logo, polishing machine client" },
+  { name: "GMM Pfaudler", src: gmmPfaudlerLogo, alt: "GMM Pfaudler logo, polishing machine client" },
+  { name: "Gansons", src: gansonsLogo, alt: "Gansons logo, polishing machine client" },
+  { name: "Gopalan Aerospace", src: gopalanAerospaceLogo, alt: "Gopalan Aerospace logo, polishing machine client" },
+  { name: "Griffyn", src: griffynLogo, alt: "Griffyn logo, polishing machine client" },
+  { name: "Gurukrupa Bellows", src: gurukrupaBellowsLogo, alt: "Gurukrupa Bellows logo, polishing machine client" },
+  { name: "Indian Oil", src: indianOilLogo, alt: "Indian Oil logo, polishing machine client" },
+  { name: "Indo MIM", src: indoMimLogo, alt: "Indo MIM logo, polishing machine client" },
+  { name: "J.K. Industries", src: jkIndustriesLogo, alt: "J.K. Industries logo, polishing machine client" },
+  { name: "KGN Industries", src: kgnIndustriesLogo, alt: "KGN Industries logo, polishing machine client" },
+  { name: "KSPG", src: kspgLogo, alt: "KSPG logo, polishing machine client" },
+  { name: "L&T", src: ltLogo, alt: "L&T logo, polishing machine client" },
+  { name: "Metal Forms", src: metalFormsLogo, alt: "Metal Forms logo, polishing machine client" },
+  { name: "New Bio Scientific", src: newBioScientificLogo, alt: "New Bio Scientific logo, polishing machine client" },
 ];
 
 // Row 2 Logos (19 items) - Scrolling Left-to-Right
 const ROW2_LOGOS = [
-  { name: "Nutech", src: nutech },
-  { name: "Primesol", src: primesol },
-  { name: "Reliable Auto", src: reliable_auto },
-  { name: "S2 Engg", src: s2_engg },
-  { name: "SK Pharma", src: sk_pharma },
-  { name: "Scutes India", src: scutes_india },
-  { name: "Standard Glass", src: standard_glass },
-  { name: "Sudhir Auto", src: sudhir_auto },
-  { name: "Surya", src: surya },
-  { name: "Vulkan", src: vulkan },
-  { name: "Watermass", src: watermass },
-  { name: "CN Water", src: cn_water_logo },
-  { name: "Elite Screens", src: elitescreens_logo },
-  { name: "Essem Industries", src: essem_industries },
-  { name: "Fermex Solutions", src: fermexsolutions_logo },
-  { name: "Magtech", src: magtech },
-  { name: "Mapsons Process Equipment", src: mapsons_process_equipment_pvt_ltd_logo },
-  { name: "Quadra", src: quadra_logo },
-  { name: "Saan Engineers", src: saan_engineers_pvt_ltd_logo },
+  { name: "Nutech", src: nutechLogo, alt: "Nutech logo, polishing machine client" },
+  { name: "Primesol", src: primesolLogo, alt: "Primesol logo, polishing machine client" },
+  { name: "Reliable", src: reliableLogo, alt: "Reliable logo, client of M.B. Finishing Technologies" },
+  { name: "S2 Engg", src: s2EnggLogo, alt: "S2 Engg logo, polishing machine client" },
+  { name: "SK Pharma", src: skPharmaLogo, alt: "SK Pharma logo, polishing machine client" },
+  { name: "Scutes India", src: scutesIndiaLogo, alt: "Scutes India logo, polishing machine client" },
+  { name: "Standard Glass", src: standardGlassLogo, alt: "Standard Glass logo, polishing machine client" },
+  { name: "Sudhir Auto", src: sudhirAutoLogo, alt: "Sudhir Auto logo, polishing machine client" },
+  { name: "Surya", src: suryaLogo, alt: "Surya logo, polishing machine client" },
+  { name: "Vulkan", src: vulkanLogo, alt: "Vulkan logo, polishing machine client" },
+  { name: "Watermass", src: watermassLogo, alt: "Watermass logo, polishing machine client" },
+  { name: "CN Water", src: cnWaterLogo, alt: "CN Water logo, polishing machine client" },
+  { name: "Elite Screens", src: eliteScreensLogo, alt: "Elite Screens logo, polishing machine client" },
+  { name: "Essem Industries", src: essemIndustriesLogo, alt: "Essem Industries logo, polishing machine client" },
+  { name: "Fermex Solutions", src: fermexSolutionsLogo, alt: "Fermex Solutions logo, polishing machine client" },
+  { name: "Magtech", src: magtechLogo, alt: "Magtech logo, polishing machine client" },
+  { name: "Mapsons Process Equipment", src: mapsonsProcessEquipmentLogo, alt: "Mapsons Process Equipment logo, polishing machine client" },
+  { name: "Quadra", src: quadraLogo, alt: "Quadra logo, polishing machine client" },
+  { name: "Saan Engineers", src: saanEngineersLogo, alt: "Saan Engineers logo, polishing machine client" },
 ];
 
 export const CustomerSlider = () => {
-  // To create a seamless infinite marquee, we duplicate each list exactly once
   const duplicatedRow1 = [...ROW1_LOGOS, ...ROW1_LOGOS];
   const duplicatedRow2 = [...ROW2_LOGOS, ...ROW2_LOGOS];
 
   return (
-    <section className="section-shell bg-white pt-32 md:pt-40 pb-20 border-t border-black/5">
+    <section className="section-shell bg-white py-20 border-t border-black/5">
       <div className="container">
         {/* Section Title */}
-        <div className="mx-auto mb-16 max-w-3xl text-center">
-          <h1 className="font-display text-4xl md:text-5xl uppercase font-black text-stone-950 tracking-tight">
+        <div className="mx-auto mb-12 max-w-3xl text-center">
+          <h2 className="font-display text-3xl md:text-4xl uppercase font-black text-stone-950 tracking-tight">
             Our Valued Clients
-          </h1>
-          <p className="mt-4 text-sm uppercase tracking-widest text-stone-500 font-semibold">
-            Trusted by industry leaders worldwide
+          </h2>
+          <p className="mt-4 text-sm sm:text-base text-stone-600 font-medium">
+            A few of the MB Finish Tech clients who run our polishing and buffing machines in their plants.
           </p>
           <div className="gold-line mt-4 mx-auto w-24" />
         </div>
@@ -121,7 +120,7 @@ export const CustomerSlider = () => {
                 >
                   <img
                     src={item.src}
-                    alt={item.name}
+                    alt={item.alt}
                     title={item.name}
                     className="max-h-full max-w-full object-contain"
                     loading="lazy"
@@ -141,7 +140,7 @@ export const CustomerSlider = () => {
                 >
                   <img
                     src={item.src}
-                    alt={item.name}
+                    alt={item.alt}
                     title={item.name}
                     className="max-h-full max-w-full object-contain"
                     loading="lazy"

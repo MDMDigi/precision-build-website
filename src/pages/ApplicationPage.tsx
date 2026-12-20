@@ -40,8 +40,8 @@ const INDUSTRIES_DATA = [
     machines: [
       { name: "TPM4500-SDX Vessel & Tank Polishing Machine", id: "tpm4500-sdx-automatic-tank-polishing-machine" },
       { name: "TPM-3000SD Dish End Polishing Machine", id: "tpm3000-sd-dished-end-polishing-machine" },
-      { name: "CG15OB Centerless Round Pipe Polishing Machine", id: "cg150b-single-head-round-pipe-polishing-machine" },
-      { name: "CG15OW-2H Centerless Round Pipe Polishing Machine", id: "cg150w-double-head-pipe-polisher" }
+      { name: "CG150B Centerless Round Pipe Polishing Machine", id: "cg150b-single-head-round-pipe-polishing-machine" },
+      { name: "CG150W-2H Centerless Round Pipe Polishing Machine", id: "cg150w-double-head-pipe-polisher" }
     ],
     useCases: [
       { product: "Bio-Reactors", req: "Ra ≤ 0.2 µm Super-Mirror Polish", speed: "Pneumatic pressure tracked dual-axis boom" },
@@ -75,8 +75,8 @@ const INDUSTRIES_DATA = [
     tagline: "Precision functional finishes to reduce friction and wear",
     description: "Automotive engine parts, shock absorber piston rods, bumper trims, and exhaust pipes require high-precision finishing. Polishing hydraulic piston rods decreases frictional coefficients and extends seal lifespans, while exhaust trims demand rich mirror aesthetics.",
     machines: [
-      { name: "CG15OB Centerless Round Pipe Polishing Machine", id: "cg150b-single-head-round-pipe-polishing-machine" },
-      { name: "CG15OW-2H Centerless Round Pipe Polishing Machine", id: "cg150w-double-head-pipe-polisher" },
+      { name: "CG150B Centerless Round Pipe Polishing Machine", id: "cg150b-single-head-round-pipe-polishing-machine" },
+      { name: "CG150W-2H Centerless Round Pipe Polishing Machine", id: "cg150w-double-head-pipe-polisher" },
       { name: "VB150 Sheet Polishing Machine", id: "vb150-vacuum-bed-sheet-polisher" }
     ],
     useCases: [

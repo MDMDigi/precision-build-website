@@ -21,7 +21,7 @@ const FLASHING_SLIDES = [
   },
   {
     type: "TUBE & PIPE",
-    title: "CG15OW-2H Centerless Polishing Machine",
+    title: "CG150W-2H Centerless Polishing Machine",
     desc: "Simultaneous dual-stage grinding and polishing for rapid, mirror-grade round pipes and bars.",
     image: cg150DoubleHead
   }

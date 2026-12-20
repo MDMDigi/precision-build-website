@@ -3,7 +3,7 @@ import { Helmet } from "react-helmet-async";
 import { SiteLayout } from "@/components/site/SiteLayout";
 import { PageBanner } from "@/components/site/PageBanner";
 import { Contact } from "@/components/site/Contact";
-import { Settings, Eye, FileText, Download } from "lucide-react";
+import { Settings, Eye, FileText, Download, ArrowRight, CheckCircle2, HelpCircle } from "lucide-react";
 import { products, type Product } from "@/data/siteContent";
 
 const CATEGORIES = [
@@ -19,8 +19,8 @@ const CATEGORIES = [
 
 const CATEGORY_SEO: Record<string, { title: string; description: string; keywords: string; canonical: string }> = {
   all: {
-    title: "Automatic Metal Polishing Machinery in India | MB Tech",
-    description: "Automate your production lines with high-output sheet, pipe, and tank polishing machines made in India. Download direct machinery catalogues from MB Tech now.",
+    title: "Stainless Steel Polishing Machines | MB Finishing",
+    description: "Automatic stainless steel polishing machines for tanks, dish ends, pipes, sheets and utensils. No.4, hairline and mirror finishes, made in Pune, India.",
     keywords: "polishing machine catalog, sheet grinder, tank polishing machinery, automatic buffing systems, custom industrial polishers",
     canonical: "https://www.mbfinishtech.com/products"
   },
@@ -70,8 +70,8 @@ const CATEGORY_SEO: Record<string, { title: string; description: string; keyword
 
 const CATEGORY_HEADINGS: Record<string, { h1: string; subtitle: string }> = {
   all: {
-    h1: "Industrial Metal Polishing & Buffing Machines",
-    subtitle: "Precision-engineered automated surface finishing systems for pipes, sheets, tanks, and cookware."
+    h1: "Stainless Steel Polishing Machines for Tanks, Pipes, Sheets & Utensils",
+    subtitle: "M.B. Finishing Technologies is a Pune-based manufacturer of automatic polishing and buffing machines, backed by its parent company, M.B. Tools Pvt. Ltd., established in 1990. Our machines polish SS 304 and SS 316, mild steel (MS), aluminium, brass and copper. Every stainless steel polishing machine in our range is built for a defined result: No.4 satin, hairline, No.8 mirror or a custom Ra value agreed on your drawing. We supply tank, dish end, pipe, sheet and utensil polishing systems to pharma, dairy, food and beverage, kitchen utensil, chemical vessel and automotive manufacturers across India."
   },
   tank: {
     h1: "Industrial Tank & Vessel Polishing Machines",
@@ -102,6 +102,150 @@ const CATEGORY_HEADINGS: Record<string, { h1: string; subtitle: string }> = {
     subtitle: "Special purpose machines (SPMs) custom-engineered for complex metal geometries and bespoke plant lines."
   }
 };
+
+const CATEGORY_CARDS = [
+  {
+    title: "Tank Polishing",
+    desc: "Automatic ID and OD polishing for storage tanks, reactors and process vessels.",
+    linkText: "See our tank polishing machines",
+    to: "/products/category/tank"
+  },
+  {
+    title: "Dish End Polishing",
+    desc: "Profile-following polishing for torispherical, elliptical and flat tank heads.",
+    linkText: "Compare our dish end polishing machines",
+    to: "/products/category/dishend"
+  },
+  {
+    title: "Sheet Polishing",
+    desc: "Wide belt, wet, vacuum bed and trolley machines for No.4, hairline and mirror sheet finishes.",
+    linkText: "View all sheet polishing machines",
+    to: "/products/category/sheet"
+  },
+  {
+    title: "Pipe Polishing",
+    desc: "Continuous OD polishing for round pipes, tubes and bars in stainless steel and other metals.",
+    linkText: "See our SS pipe polishing machines",
+    to: "/products/category/pipe"
+  },
+  {
+    title: "Centerless Polishing",
+    desc: "Single-head and double-head machines for high-volume tube and bar lines.",
+    linkText: "Compare our centerless polishing machines",
+    to: "/products/category/centerless"
+  },
+  {
+    title: "Utensil Polishing",
+    desc: "Automatic mirror buffing for stainless steel and aluminium cookware and hollowware.",
+    linkText: "View our utensil polishing machines",
+    to: "/products/category/utensil"
+  },
+  {
+    title: "Customised SPM Solutions",
+    desc: "For parts that standard models cannot handle, we design machines around your component.",
+    linkText: "Discuss custom special purpose polishing machines",
+    to: "/products/category/custom"
+  }
+];
+
+const COMPARISON_ROWS = [
+  {
+    category: "Tank polishing (TPM4500-SDX, TPM1500-SD)",
+    workpiece: "Storage tanks, reactors, process vessels (ID and OD)",
+    finishes: "No.4 satin, sanitary finish, mirror, custom Ra",
+    industries: "Pharma, dairy, food and beverage, chemical"
+  },
+  {
+    category: "Dish end polishing (TPM3000-SD)",
+    workpiece: "Torispherical, elliptical and flat dish ends",
+    finishes: "Satin, sanitary finish, mirror",
+    industries: "Pharma, dairy, chemical vessel fabrication"
+  },
+  {
+    category: "Duct and small vessel polishing (PIOP2000)",
+    workpiece: "Small tanks, ducts, short vessels",
+    finishes: "Matt, mirror",
+    industries: "Dairy, beverage, pharma equipment"
+  },
+  {
+    category: "Centerless pipe polishing (CG150B, CG150W-2H)",
+    workpiece: "Round pipes, tubes and bars",
+    finishes: "Bright, satin, mirror (OD)",
+    industries: "SS tube makers, automotive, furniture, railings"
+  },
+  {
+    category: "Wide belt sheet polishing (SP1500B, SP1200, SP600B, VB150)",
+    workpiece: "Flat sheets and coils cut to length",
+    finishes: "No.4 satin, hairline, buffed",
+    industries: "Sheet service centres, appliances, kitchen equipment"
+  },
+  {
+    category: "Wet sheet polishing (SP300B)",
+    workpiece: "Stainless steel sheets needing dust-free, cool finishing",
+    finishes: "Satin, hairline",
+    industries: "Clean shop floors, precision sheet work"
+  },
+  {
+    category: "Trolley polishing (TBP300-2H)",
+    workpiece: "Heavy plates, flats, MS sheets, aluminium sections",
+    finishes: "Satin, hairline, deburred",
+    industries: "Heavy fabrication, structural, aluminium sections"
+  },
+  {
+    category: "Utensil polishing (UPM-120B)",
+    workpiece: "Pots, pans, bowls, hollowware",
+    finishes: "Mirror (No.8 type)",
+    industries: "Kitchen utensils and cookware"
+  },
+  {
+    category: "Custom SPM",
+    workpiece: "Non-standard shapes and sizes",
+    finishes: "As specified, including Ra targets",
+    industries: "Automotive, aerospace, valves, special projects"
+  }
+];
+
+const WHY_CHOOSE_POINTS = [
+  {
+    title: "Pune manufacturing base",
+    text: "Machines are built at our units in MIDC Bhosari and Chikhali, Pune, under an ISO 9001:2015 certified quality system."
+  },
+  {
+    title: "Custom SPM engineering",
+    text: "Backed by M.B. Tools Pvt. Ltd. (since 1990), we design special purpose metal finishing machines when a standard model does not fit your part."
+  },
+  {
+    title: "Consistent Ra surface quality",
+    text: "Every automatic polishing machine we build uses pneumatic or PLC-controlled head pressure and, where needed, oscillating heads and inline multi-head layouts, so the finish stays uniform from the first part to the last."
+  },
+  {
+    title: "Pan-India installation and spares",
+    text: "We install, commission and support machines across India, with spare parts and a response within 24 business hours."
+  }
+];
+
+const PRODUCTS_FAQS = [
+  {
+    question: "What is a stainless steel polishing machine?",
+    answer: "A stainless steel polishing machine uses abrasive belts, wheels or buffs under controlled pressure and speed to remove scratches, weld marks and oxide from SS surfaces. It produces finishes such as No.4 satin, hairline and No.8 mirror, with more consistent results and lower labour hours than manual polishing."
+  },
+  {
+    question: "Which polishing machine is best for stainless steel tanks?",
+    answer: "For complete tanks and reactors, an automatic tank polishing machine with ID and OD capability, such as the TPM4500-SDX or TPM1500-SD, is the best fit. For tank heads, a dish end machine like the TPM3000-SD follows torispherical and elliptical profiles with steady pressure for an even finish."
+  },
+  {
+    question: "What surface finishes and Ra values can your machines achieve?",
+    answer: "Our machines produce No.3 grinding, No.4 satin, hairline and No.8 mirror finishes. With the right grit sequence and buffing, typical targets are Ra 0.8 µm for food and dairy surfaces, Ra 0.4 µm for pharma sanitary work and Ra 0.1 µm or lower for mirror and sterile finishes."
+  },
+  {
+    question: "What is the difference between a polishing machine and a buffing machine for metal?",
+    answer: "A polishing machine uses abrasive belts or wheels to cut the surface, removing defects and setting the finish pattern. A buffing machine for metal uses cloth or sisal wheels with compound to smooth those fine lines into a bright or mirror surface. Most mirror finishes need both stages in sequence."
+  },
+  {
+    question: "Do you build custom polishing machines and support them after installation?",
+    answer: "Yes. Along with standard models, we design special purpose polishing machines for non-standard parts and output targets. Every machine comes with installation and commissioning support, spare parts and pan-India service, with a response within 24 business hours of your request."
+  }
+];
 
 const ProductsPage = () => {
   const { categoryId } = useParams();
@@ -156,11 +300,33 @@ const ProductsPage = () => {
     });
   }
 
-  const breadcrumbSchema = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": breadcrumbItems
-  };
+  const schemaPayload = activeCategory === "all"
+    ? {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "FAQPage",
+            "@id": "https://www.mbfinishtech.com/products#faq",
+            "mainEntity": PRODUCTS_FAQS.map((faq) => ({
+              "@type": "Question",
+              "name": faq.question,
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": faq.answer
+              }
+            }))
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": breadcrumbItems
+          }
+        ]
+      }
+    : {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": breadcrumbItems
+      };
 
   return (
     <>
@@ -185,7 +351,7 @@ const ProductsPage = () => {
 
         {/* JSON-LD Schema */}
         <script type="application/ld+json">
-          {JSON.stringify(breadcrumbSchema)}
+          {JSON.stringify(schemaPayload)}
         </script>
       </Helmet>
 
@@ -331,6 +497,149 @@ const ProductsPage = () => {
         </section>
 
 
+
+        {/* Category Section */}
+        <section className="py-20 bg-[#faf6ed] border-t border-black/5">
+          <div className="container">
+            <div className="max-w-3xl mb-12">
+              <div className="industrial-badge mb-4">By Workpiece</div>
+              <h2 className="font-display text-3xl sm:text-4xl font-black text-stone-950 tracking-tight">
+                Polishing Machines by Category
+              </h2>
+              <p className="mt-3 text-sm sm:text-base text-stone-600 font-medium leading-relaxed">
+                Whether you need an SS polishing machine for tanks or a steel polishing machine for flat plates, our surface finishing machines are grouped by workpiece shape. Pick the category that matches your part to see every model, size range and finish option.
+              </p>
+            </div>
+
+            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+              {CATEGORY_CARDS.map((cat) => (
+                <div
+                  key={cat.title}
+                  className="bg-white rounded-3xl border border-black/5 p-6 shadow-soft flex flex-col justify-between hover-lift"
+                >
+                  <div>
+                    <h3 className="font-display text-xl font-bold text-stone-950">
+                      {cat.title}
+                    </h3>
+                    <p className="mt-2.5 text-sm text-stone-600 leading-relaxed">
+                      {cat.desc}
+                    </p>
+                  </div>
+                  <div className="mt-5 pt-4 border-t border-black/5">
+                    <Link
+                      to={cat.to}
+                      className="inline-flex items-center gap-1.5 text-xs font-bold text-primary hover:text-stone-950 transition-colors"
+                    >
+                      {cat.linkText} <ArrowRight className="size-3.5" />
+                    </Link>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Comparison Table Section */}
+        <section className="py-20 bg-white border-t border-black/5">
+          <div className="container">
+            <div className="max-w-3xl mb-10">
+              <div className="industrial-badge mb-4">Quick Selection Guide</div>
+              <h2 className="font-display text-3xl sm:text-4xl font-black text-stone-950 tracking-tight">
+                Which Polishing Machine Do You Need? Quick Selection Guide
+              </h2>
+              <p className="mt-3 text-sm sm:text-base text-stone-600 font-medium leading-relaxed">
+                Use this table to match your workpiece to the right type of industrial polishing machine.
+              </p>
+            </div>
+
+            <div className="border border-black/10 rounded-2xl overflow-x-auto shadow-soft bg-white">
+              <table className="w-full min-w-[720px] text-left border-collapse text-sm">
+                <thead>
+                  <tr className="bg-stone-950 text-white text-xs uppercase tracking-wider font-bold">
+                    <th className="p-4">Machine Category</th>
+                    <th className="p-4">Best Suited Workpiece</th>
+                    <th className="p-4">Surface Finishes</th>
+                    <th className="p-4">Target Industries</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {COMPARISON_ROWS.map((row) => (
+                    <tr
+                      key={row.category}
+                      className="border-b border-black/5 last:border-b-0 hover:bg-[#faf6ed]/60 transition-colors"
+                    >
+                      <td className="p-4 font-bold text-stone-950">{row.category}</td>
+                      <td className="p-4 text-stone-700">{row.workpiece}</td>
+                      <td className="p-4 text-stone-700">{row.finishes}</td>
+                      <td className="p-4 text-stone-700">{row.industries}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        {/* Why Choose Us Section */}
+        <section className="py-20 bg-[#faf6ed] border-t border-black/5">
+          <div className="container">
+            <div className="max-w-3xl mb-12">
+              <div className="industrial-badge mb-4">Why Choose Us</div>
+              <h2 className="font-display text-3xl sm:text-4xl font-black text-stone-950 tracking-tight">
+                Why Choose M.B. Finishing Technologies
+              </h2>
+              <p className="mt-3 text-sm sm:text-base text-stone-600 font-medium leading-relaxed">
+                Among polishing machine manufacturers in India, buyers choose us for four practical reasons:
+              </p>
+            </div>
+
+            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+              {WHY_CHOOSE_POINTS.map((item) => (
+                <div
+                  key={item.title}
+                  className="bg-white rounded-3xl border border-black/5 p-6 shadow-soft"
+                >
+                  <CheckCircle2 className="size-6 text-primary mb-4" />
+                  <h3 className="font-display text-lg font-bold text-stone-950">
+                    {item.title}
+                  </h3>
+                  <p className="mt-2 text-sm text-stone-600 leading-relaxed">
+                    {item.text}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* FAQ Section */}
+        <section className="py-20 bg-white border-t border-black/5">
+          <div className="container max-w-4xl">
+            <div className="text-center mb-12">
+              <div className="industrial-badge mx-auto mb-4">Questions & Answers</div>
+              <h2 className="font-display text-3xl sm:text-4xl font-black text-stone-950 tracking-tight">
+                Frequently Asked Questions
+              </h2>
+            </div>
+
+            <div className="space-y-4">
+              {PRODUCTS_FAQS.map((faq) => (
+                <div
+                  key={faq.question}
+                  className="rounded-2xl border border-black/10 bg-[#faf6ed]/50 p-6"
+                >
+                  <h3 className="font-display text-lg font-bold text-stone-950 flex items-start gap-2.5">
+                    <HelpCircle className="size-5 text-primary shrink-0 mt-0.5" />
+                    <span>{faq.question}</span>
+                  </h3>
+                  <p className="mt-2.5 text-sm sm:text-base text-stone-700 leading-relaxed pl-7">
+                    {faq.answer}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
 
         {/* Inquiries */}
         <div id="inquiry-form">

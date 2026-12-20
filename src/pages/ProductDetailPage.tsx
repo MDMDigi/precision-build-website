@@ -9,9 +9,12 @@ import {
   ShoppingBag, 
   ArrowUpRight, 
   ChevronRight, 
-  Home 
+  Home,
+  CheckCircle2,
+  HelpCircle
 } from "lucide-react";
 import { products } from "@/data/siteContent";
+import { PRODUCT_RICH_CONTENT } from "@/data/productRichContent";
 
 const CATEGORY_MAP: Record<string, string> = {
   tank: "Tank Polishing Solutions",
@@ -30,7 +33,8 @@ const ProductDetailPage = () => {
     return <Navigate to="/404" replace />;
   }
 
-  const categoryLabel = CATEGORY_MAP[product.category] || "Solutions";
+  const rich = PRODUCT_RICH_CONTENT[product.id];
+  const categoryLabel = rich ? "Sheet Polishing Machines" : (CATEGORY_MAP[product.category] || "Solutions");
 
   // Get up to 3 related products in the same category
   const relatedProducts = products
@@ -135,19 +139,19 @@ const ProductDetailPage = () => {
       keywords: "SP1200B, heavy duty sheet polishing machine, industrial sheet polishing machine, stainless steel sheet polishing machine, automatic sheet polishing machine, wide belt polishing machine, metal sheet finishing machine, SS sheet buffing machine, aluminium sheet finishing machine"
     },
     "sp600b-compact-sheet-polisher": {
-      title: "SP600B Wet Sheet Polishing Machine | MB Finish Tech India",
-      description: "Eliminate factory dust and heat warp with the SP600B enclosed wet sheet polishing machine. Engineered in India for high-precision stainless steel finishing.",
-      keywords: "SP600B, wet grinding polishing machine, wet polishing machine for stainless steel, enclosed sheet polishing machine, dust free polishing machine, stainless steel sheet finishing machine, wet belt polishing machine, wide belt wet polishing machine, metal sheet wet grinding machine"
+      title: "SP600B Compact Sheet Polishing Machine – Dust-Free, 600mm",
+      description: "SP600B compact, fully enclosed sheet polishing machine for SS & alloy sheets up to 600 mm. Dust-free wet grinding, 7.5 kW, 2–6 heads. Made in India.",
+      keywords: "SP600B, compact sheet polishing machine, wet polishing machine for stainless steel, enclosed sheet polishing machine, dust free polishing machine"
     },
     "manual-belt-trolley-polishing-machine": {
-      title: "TBP300-2H Trolley Type Plate Polishing Machine | MB Tech",
-      description: "Polish flat plates, MS sheets, and aluminium sections with the TBP300-2H double-head trolley polisher. Heavy-duty build designed for industrial fabrication.",
-      keywords: "TBP300-2H, trolley polishing machine, trolley type polishing machine, flat plate polishing machine, flat sheet polishing machine, MS sheet polishing machine, SS sheet polishing machine, metal plate polishing machine, double head polishing machine, aluminium section polishing machine"
+      title: "TBP300-2H Trolley Type Manual Belt Polishing Machine",
+      description: "TBP300-2H double head trolley belt polishing machine for MS & SS flat plates, sheets and aluminium sections. 8.5 kW, pneumatic belt pressure. Made in Pune.",
+      keywords: "TBP300-2H, trolley polishing machine, trolley type polishing machine, flat plate polishing machine, flat sheet polishing machine, MS sheet polishing machine"
     },
     "sp300b-wet-sheet-polisher": {
-      title: "SP300 Wet Sheet Polishing Machine for Stainless Steel | MB",
-      description: "Achieve No.8 mirror and No.4 satin finishes on stainless steel, copper, and brass plates with the SP300 wet belt sheet polishing machine built in India.",
-      keywords: "SP300B, No.8 mirror finish machine, No.4 satin finish machine, hairline finish machine, stainless steel mirror polishing machine, aluminium sheet polishing machine, brass sheet polishing machine, inline sheet polishing machine, multi-head sheet polishing machine"
+      title: "SP300B Wet Sheet Polishing Machine | MB Finish Tech India",
+      description: "Eliminate factory dust and heat warp with the SP300B enclosed wet sheet polishing machine. Engineered in India for high-precision stainless steel finishing.",
+      keywords: "SP300B, wet grinding polishing machine, wet polishing machine for stainless steel, enclosed sheet polishing machine, dust free polishing machine, No.8 mirror finish machine"
     },
     "vb150-vacuum-bed-sheet-polisher": {
       title: "VB150 Vacuum Bed Automatic Sheet Polishing Machine | MB",
@@ -161,11 +165,75 @@ const ProductDetailPage = () => {
     }
   };
 
-  const seo = PRODUCT_SEO[product.id] || {
-    title: `${product.name} | Sizing & Specifications | M.B. Finishing`,
-    description: product.description,
-    keywords: `${product.name}, ${categoryLabel}, M.B. Finishing Technologies`
-  };
+  const seo = rich
+    ? {
+        title: rich.metaTitle,
+        description: rich.metaDescription,
+        keywords: `${rich.h1}, ${categoryLabel}, M.B. Finishing Technologies`
+      }
+    : PRODUCT_SEO[product.id] || {
+        title: `${product.name} | Sizing & Specifications | M.B. Finishing`,
+        description: product.description,
+        keywords: `${product.name}, ${categoryLabel}, M.B. Finishing Technologies`
+      };
+
+  const richGraphSchema = rich
+    ? {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "BreadcrumbList",
+            "@id": `https://www.mbfinishtech.com/products/${product.id}#breadcrumb`,
+            "itemListElement": breadcrumbSchema.itemListElement
+          },
+          {
+            "@type": "Product",
+            "@id": `https://www.mbfinishtech.com/products/${product.id}#product`,
+            "name": rich.h1,
+            "model": rich.model,
+            "sku": rich.model,
+            "category": "Sheet Polishing Machine",
+            "description": rich.metaDescription,
+            "image": `https://www.mbfinishtech.com${product.image}`,
+            "url": `https://www.mbfinishtech.com/products/${product.id}`,
+            "brand": { "@type": "Brand", "name": "M.B. Finishing Technologies" },
+            "manufacturer": {
+              "@type": "Organization",
+              "@id": "https://www.mbfinishtech.com/#organization",
+              "name": "M.B. Finishing Technologies",
+              "url": "https://www.mbfinishtech.com/"
+            },
+            "countryOfOrigin": "IN",
+            ...(rich.weightKg ? { "weight": { "@type": "QuantitativeValue", "value": rich.weightKg, "unitCode": "KGM" } } : {}),
+            ...(rich.additionalProperties.length > 0 ? { "additionalProperty": rich.additionalProperties } : {}),
+            "isRelatedTo": rich.relatedCards.map((rc) => ({
+              "@type": "Product",
+              "name": rc.title,
+              "url": `https://www.mbfinishtech.com/products/${rc.id}`
+            }))
+          },
+          {
+            "@type": "FAQPage",
+            "@id": `https://www.mbfinishtech.com/products/${product.id}#faq`,
+            "mainEntity": rich.faqs.map((faq) => ({
+              "@type": "Question",
+              "name": faq.question,
+              "acceptedAnswer": { "@type": "Answer", "text": faq.answer }
+            }))
+          },
+          {
+            "@type": "WebPage",
+            "@id": `https://www.mbfinishtech.com/products/${product.id}`,
+            "url": `https://www.mbfinishtech.com/products/${product.id}`,
+            "name": rich.metaTitle,
+            "description": rich.metaDescription,
+            "inLanguage": "en-IN",
+            "breadcrumb": { "@id": `https://www.mbfinishtech.com/products/${product.id}#breadcrumb` },
+            "mainEntity": { "@id": `https://www.mbfinishtech.com/products/${product.id}#product` }
+          }
+        ]
+      }
+    : null;
 
   return (
     <>
@@ -188,12 +256,20 @@ const ProductDetailPage = () => {
         <meta name="twitter:image" content={`https://www.mbfinishtech.com${product.image}`} />
 
         {/* JSON-LD Schema */}
-        <script type="application/ld+json">
-          {JSON.stringify(productSchema)}
-        </script>
-        <script type="application/ld+json">
-          {JSON.stringify(breadcrumbSchema)}
-        </script>
+        {richGraphSchema ? (
+          <script type="application/ld+json">
+            {JSON.stringify(richGraphSchema)}
+          </script>
+        ) : (
+          <>
+            <script type="application/ld+json">
+              {JSON.stringify(productSchema)}
+            </script>
+            <script type="application/ld+json">
+              {JSON.stringify(breadcrumbSchema)}
+            </script>
+          </>
+        )}
       </Helmet>
 
       <SiteLayout>
@@ -209,12 +285,12 @@ const ProductDetailPage = () => {
                 Products
               </Link>
               <ChevronRight className="size-3 text-stone-400" />
-              <Link to={`/products?category=${product.category}`} className="hover:text-primary transition-colors">
+              <Link to={`/products/category/${product.category}`} className="hover:text-primary transition-colors">
                 {categoryLabel}
               </Link>
               <ChevronRight className="size-3 text-stone-400" />
               <span className="text-stone-900 truncate max-w-[200px] md:max-w-none">
-                {product.name}
+                {rich ? rich.h1 : product.name}
               </span>
             </nav>
           </div>
@@ -239,7 +315,7 @@ const ProductDetailPage = () => {
                 <div className="rounded-[2rem] overflow-hidden aspect-[4/3] border border-black/5 shadow-soft bg-white p-6 md:p-10 flex items-center justify-center">
                   <img
                     src={product.image}
-                    alt={`${product.name} industrial surface polishing machine`}
+                    alt={rich ? rich.imageAlt : `${product.name} industrial surface polishing machine`}
                     width={800}
                     height={600}
                     className="w-full h-full object-contain"
@@ -250,16 +326,21 @@ const ProductDetailPage = () => {
                 {/* Consumables Card */}
                 <div className="rounded-[2rem] bg-white p-6 md:p-8 border border-black/5 shadow-soft">
                   <h4 className="font-heading text-xs tracking-widest uppercase font-bold text-stone-900 mb-4 flex items-center gap-2">
-                    <ShoppingBag className="size-4 text-primary" /> Recommended Consumables:
+                    <ShoppingBag className="size-4 text-primary" /> {rich ? rich.consumablesHeading : "Recommended Consumables:"}
                   </h4>
                   <ul className="space-y-3 text-xs text-stone-600 font-semibold">
-                    {product.consumables.map((item) => (
-                      <li key={item} className="flex items-center gap-2">
-                        <BadgeCheck className="size-4 text-primary shrink-0" />
-                        <span className="text-stone-800">{item}</span>
+                    {(rich ? rich.consumables : product.consumables).map((item) => (
+                      <li key={item} className="flex items-start gap-2">
+                        <BadgeCheck className="size-4 text-primary shrink-0 mt-0.5" />
+                        <span className="text-stone-800 leading-relaxed">{item}</span>
                       </li>
                     ))}
                   </ul>
+                  {rich?.consumablesNote && (
+                    <p className="mt-4 pt-3 border-t border-black/5 text-xs text-stone-500 italic">
+                      {rich.consumablesNote}
+                    </p>
+                  )}
                 </div>
 
                 {/* Application Link Card */}
@@ -285,36 +366,48 @@ const ProductDetailPage = () => {
               <div className="space-y-6 bg-white rounded-[2rem] border border-black/5 p-6 md:p-10 shadow-soft">
                 <div>
                   <span className="text-[10px] uppercase font-bold text-primary tracking-[0.24em] block">
-                    {product.usp}
+                    {rich ? rich.eyebrow : product.usp}
                   </span>
                   <h1 className="font-display text-2xl sm:text-3xl md:text-4xl text-stone-900 uppercase font-black mt-2 leading-[1.1] break-words">
-                    {product.name}
+                    {rich ? rich.h1 : product.name}
                   </h1>
-                  <p className="text-xs sm:text-sm text-stone-500 mt-4 leading-relaxed font-medium">
-                    {product.description}
+                  {rich?.subHeading && (
+                    <p className="text-xs sm:text-sm text-stone-700 font-semibold mt-2">
+                      {rich.subHeading}
+                    </p>
+                  )}
+                  <p className="text-xs sm:text-sm text-stone-600 mt-4 leading-relaxed font-medium">
+                    {rich ? rich.shortDescription : product.description}
                   </p>
                 </div>
 
                 {/* Technical Specifications Table */}
                 <div className="pt-2">
-                  <h4 className="font-heading text-xs tracking-widest uppercase font-bold text-stone-900 mb-4 flex items-center gap-2">
-                    <Settings className="size-4 text-primary animate-spin-slow" /> Technical Specifications:
-                  </h4>
+                  <h2 className="font-heading text-xs tracking-widest uppercase font-bold text-stone-900 mb-4 flex items-center gap-2">
+                    <Settings className="size-4 text-primary animate-spin-slow" /> {rich ? rich.specsHeading : "Technical Specifications:"}
+                  </h2>
                   <div className="border border-black/5 rounded-2xl overflow-x-auto shadow-soft">
-                    <table className="w-full min-w-[480px] text-left border-collapse text-xs">
+                    <table className="w-full text-left border-collapse text-xs">
                       <thead>
                         <tr className="bg-stone-50 border-b border-black/5 font-bold text-stone-800 uppercase tracking-wider text-[9px]">
-                          <th className="p-3.5 sm:p-4 whitespace-nowrap">Parameter Name</th>
-                          <th className="p-3.5 sm:p-4 whitespace-nowrap">Specification Target</th>
+                          <th className="p-3.5 sm:p-4">{rich ? "Parameter" : "Parameter Name"}</th>
+                          <th className="p-3.5 sm:p-4">{rich ? rich.model : "Specification Target"}</th>
                         </tr>
                       </thead>
                       <tbody>
-                        {Object.entries(product.specs).map(([key, value]) => (
-                          <tr key={key} className="border-b border-black/5 last:border-b-0 hover:bg-[#faf6ed]/40 transition-colors">
-                            <td className="p-3.5 sm:p-4 font-semibold text-stone-900 whitespace-nowrap">{key}</td>
-                            <td className="p-3.5 sm:p-4 text-stone-600 font-medium">{value}</td>
-                          </tr>
-                        ))}
+                        {rich
+                          ? rich.specs.map((row) => (
+                              <tr key={row.parameter} className="border-b border-black/5 last:border-b-0 hover:bg-[#faf6ed]/40 transition-colors">
+                                <td className="p-3.5 sm:p-4 font-semibold text-stone-900 align-top">{row.parameter}</td>
+                                <td className="p-3.5 sm:p-4 text-stone-700 font-medium align-top leading-relaxed">{row.value}</td>
+                              </tr>
+                            ))
+                          : Object.entries(product.specs).map(([key, value]) => (
+                              <tr key={key} className="border-b border-black/5 last:border-b-0 hover:bg-[#faf6ed]/40 transition-colors">
+                                <td className="p-3.5 sm:p-4 font-semibold text-stone-900 align-top">{key}</td>
+                                <td className="p-3.5 sm:p-4 text-stone-600 font-medium align-top leading-relaxed">{value}</td>
+                              </tr>
+                            ))}
                       </tbody>
                     </table>
                   </div>
@@ -327,13 +420,237 @@ const ProductDetailPage = () => {
                   >
                     Request Fast Machine Quote
                   </a>
+                  {rich?.trustLine && (
+                    <p className="mt-3 text-center text-[11px] font-semibold text-stone-500">
+                      {rich.trustLine}
+                    </p>
+                  )}
                 </div>
               </div>
 
             </div>
 
+            {/* Rich SEO / GEO / AEO / E-E-A-T Sections */}
+            {rich && (
+              <div className="mt-16 space-y-12">
+                {/* Quick Answer + Key Facts */}
+                <div className="grid lg:grid-cols-2 gap-8">
+                  <div className="rounded-[2rem] bg-white border border-black/5 p-6 md:p-8 shadow-soft">
+                    <h2 className="font-display text-2xl font-black text-stone-950 tracking-tight">
+                      {rich.quickAnswer.h2}
+                    </h2>
+                    <p className="mt-4 text-sm sm:text-base text-stone-700 leading-relaxed">
+                      {rich.quickAnswer.text}
+                    </p>
+                  </div>
+
+                  <div className="rounded-[2rem] bg-white border border-black/5 p-6 md:p-8 shadow-soft">
+                    <h2 className="font-display text-2xl font-black text-stone-950 tracking-tight">
+                      {rich.keyFacts.h2}
+                    </h2>
+                    <ul className="mt-4 space-y-2.5 text-sm text-stone-700">
+                      {rich.keyFacts.items.map((item) => (
+                        <li key={item} className="flex items-start gap-2.5">
+                          <CheckCircle2 className="size-4 text-primary shrink-0 mt-1" />
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+
+                {/* Key Features */}
+                <div className="rounded-[2rem] bg-white border border-black/5 p-6 md:p-10 shadow-soft">
+                  <h2 className="font-display text-2xl md:text-3xl font-black text-stone-950 tracking-tight">
+                    {rich.keyFeatures.h2}
+                  </h2>
+                  <div className="mt-6 grid sm:grid-cols-2 gap-4">
+                    {rich.keyFeatures.items.map((feat) => (
+                      <div key={feat} className="rounded-2xl bg-[#faf6ed]/70 border border-black/5 p-4 flex items-start gap-3">
+                        <BadgeCheck className="size-5 text-primary shrink-0 mt-0.5" />
+                        <span className="text-sm text-stone-800 leading-relaxed">{feat}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                {/* How It Works */}
+                <div className="rounded-[2rem] bg-white border border-black/5 p-6 md:p-10 shadow-soft">
+                  <h2 className="font-display text-2xl md:text-3xl font-black text-stone-950 tracking-tight">
+                    {rich.howItWorks.h2}
+                  </h2>
+                  <div className="mt-6 grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    {rich.howItWorks.steps.map((step, idx) => (
+                      <div key={step} className="rounded-2xl bg-[#faf6ed]/70 border border-black/5 p-5">
+                        <div className="inline-flex size-8 items-center justify-center rounded-full bg-stone-950 text-primary font-display font-black text-sm mb-3">
+                          {idx + 1}
+                        </div>
+                        <p className="text-sm text-stone-800 leading-relaxed">{step}</p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Finishes & Applications */}
+                <div className="rounded-[2rem] bg-white border border-black/5 p-6 md:p-10 shadow-soft">
+                  <h2 className="font-display text-2xl md:text-3xl font-black text-stone-950 tracking-tight">
+                    {rich.finishesAndIndustries.h2}
+                  </h2>
+                  <p className="mt-4 text-sm sm:text-base text-stone-800 font-semibold">
+                    Finishes: <span className="font-normal text-stone-700">{rich.finishesAndIndustries.finishes}</span>
+                  </p>
+                  <div className="mt-5 grid sm:grid-cols-2 gap-3">
+                    {rich.finishesAndIndustries.industries.map((ind) => (
+                      <div key={ind} className="flex items-start gap-2.5 text-sm text-stone-700">
+                        <CheckCircle2 className="size-4 text-primary shrink-0 mt-1" />
+                        <span>{ind}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Comparison Table */}
+                <div className="rounded-[2rem] bg-white border border-black/5 p-6 md:p-10 shadow-soft">
+                  <h2 className="font-display text-2xl md:text-3xl font-black text-stone-950 tracking-tight">
+                    {rich.comparison.h2}
+                  </h2>
+                  <div className="mt-6 border border-black/10 rounded-2xl overflow-x-auto">
+                    <table className="w-full min-w-[640px] text-left border-collapse text-sm">
+                      <thead>
+                        <tr className="bg-stone-950 text-white text-xs uppercase tracking-wider font-bold">
+                          {rich.comparison.headers.map((h) => (
+                            <th key={h} className="p-3.5 sm:p-4">{h}</th>
+                          ))}
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {rich.comparison.rows.map((row, ri) => {
+                          const modelSlugMap: Record<string, string> = {
+                            "SP1500B": "/products/sp1500b-heavy-duty-sheet-polisher",
+                            "SP1200B": "/products/sp1200b-automatic-sheet-buffing-machine",
+                            "SP600B": "/products/sp600b-compact-sheet-polisher",
+                            "SP300B": "/products/sp300b-wet-sheet-polisher",
+                            "TBP300-2H": "/products/manual-belt-trolley-polishing-machine"
+                          };
+                          const modelLink = modelSlugMap[row[0]];
+                          return (
+                            <tr key={ri} className="border-b border-black/5 last:border-b-0 hover:bg-[#faf6ed]/50">
+                              {row.map((cell, ci) => (
+                                <td key={ci} className={`p-3.5 sm:p-4 ${ci === 0 ? "font-bold text-stone-950" : "text-stone-700"}`}>
+                                  {ci === 0 && modelLink ? (
+                                    <Link to={modelLink} className="text-primary hover:underline">
+                                      {cell}
+                                    </Link>
+                                  ) : (
+                                    cell
+                                  )}
+                                </td>
+                              ))}
+                            </tr>
+                          );
+                        })}
+                      </tbody>
+                    </table>
+                  </div>
+                  {rich.comparison.note && (
+                    <p className="mt-4 text-sm font-medium text-stone-600 italic">
+                      {rich.comparison.note}
+                    </p>
+                  )}
+                </div>
+
+                {/* Why M.B. */}
+                <div className="rounded-[2rem] bg-stone-950 text-white p-6 md:p-10 shadow-soft">
+                  <h2 className="font-display text-2xl md:text-3xl font-black text-white tracking-tight">
+                    {rich.whyMb.h2}
+                  </h2>
+                  <p className="mt-4 text-sm sm:text-base text-white/80 leading-relaxed max-w-3xl">
+                    {rich.whyMb.text}
+                  </p>
+                  <div className="mt-6 grid sm:grid-cols-2 gap-3">
+                    {rich.whyMb.bullets.map((b) => (
+                      <div key={b} className="flex items-start gap-2.5 text-sm text-white/90">
+                        <CheckCircle2 className="size-4 text-primary shrink-0 mt-1" />
+                        <span>{b}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                {/* FAQs */}
+                <div className="rounded-[2rem] bg-white border border-black/5 p-6 md:p-10 shadow-soft">
+                  <div className="industrial-badge mb-3">Questions & Answers</div>
+                  <h2 className="font-display text-2xl md:text-3xl font-black text-stone-950 tracking-tight">
+                    {rich.faqHeading}
+                  </h2>
+                  <div className="mt-6 space-y-4">
+                    {rich.faqs.map((faq) => (
+                      <div key={faq.question} className="rounded-2xl border border-black/10 bg-[#faf6ed]/50 p-5">
+                        <h3 className="font-display text-base md:text-lg font-bold text-stone-950 flex items-start gap-2.5">
+                          <HelpCircle className="size-5 text-primary shrink-0 mt-0.5" />
+                          <span>{faq.question}</span>
+                        </h3>
+                        <p className="mt-2 text-sm text-stone-700 leading-relaxed pl-7">
+                          {faq.answer}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            )}
+
             {/* Related Products Section */}
-            {relatedProducts.length > 0 && (
+            {rich ? (
+              <div className="mt-20 pt-16 border-t border-black/5">
+                <h2 className="font-display text-2xl text-stone-900 uppercase font-black mb-8 text-center md:text-left">
+                  {rich.relatedHeading}
+                </h2>
+                <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                  {rich.relatedCards.map((rc) => {
+                    const matched = products.find((p) => p.id === rc.id);
+                    return (
+                      <article
+                        key={rc.id}
+                        className="group/item hover-lift overflow-hidden rounded-[2rem] border border-black/5 bg-white p-6 shadow-soft flex flex-col justify-between transition-all duration-300"
+                      >
+                        <div>
+                          {matched && (
+                            <div className="rounded-2xl overflow-hidden aspect-[4/3] border border-black/5 shadow-soft bg-white p-4 mb-4 flex items-center justify-center">
+                              <img
+                                src={matched.image}
+                                alt={`${rc.title} industrial polishing machine`}
+                                width={500}
+                                height={375}
+                                loading="lazy"
+                                decoding="async"
+                                className="w-full h-full object-contain"
+                              />
+                            </div>
+                          )}
+                          <span className="text-[9px] uppercase font-bold text-primary tracking-[0.2em] block mb-1">
+                            {rc.tagline}
+                          </span>
+                          <h3 className="font-display text-base font-bold text-stone-900 leading-snug group-hover/item:text-primary transition-colors">
+                            <Link to={`/products/${rc.id}`}>
+                              {rc.title}
+                            </Link>
+                          </h3>
+                        </div>
+                        <div className="pt-4 mt-4 border-t border-black/5">
+                          <Link
+                            to={`/products/${rc.id}`}
+                            className="inline-flex w-full items-center justify-center rounded-full bg-stone-950 text-white hover:bg-primary hover:text-stone-950 py-2.5 text-[9px] font-bold uppercase tracking-widest transition-colors"
+                          >
+                            {rc.buttonText}
+                          </Link>
+                        </div>
+                      </article>
+                    );
+                  })}
+                </div>
+              </div>
+            ) : relatedProducts.length > 0 && (
               <div className="mt-20 pt-16 border-t border-black/5">
                 <h3 className="font-display text-2xl text-stone-900 uppercase font-black mb-8 text-center md:text-left">
                   Related Machinery Solutions
@@ -387,10 +704,10 @@ const ProductDetailPage = () => {
           <div className="container pt-16 -mb-12 text-center">
             <div className="industrial-badge mx-auto mb-4">Request Quotes</div>
             <h2 className="font-display text-4xl leading-none tracking-tight text-stone-950 uppercase font-black">
-              Get Quotation for {product.name}
+              {rich ? rich.quoteHeading : `Get Quotation for ${product.name}`}
             </h2>
             <p className="mt-4 text-sm text-stone-500 max-w-xl mx-auto font-medium">
-              Submit your production details and finish standard requirements below. Our technical sales engineers will send a custom proposal.
+              {rich ? rich.quoteSubtext : "Submit your production details and finish standard requirements below. Our technical sales engineers will send a custom proposal."}
             </p>
           </div>
           <Contact />

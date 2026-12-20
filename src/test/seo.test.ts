@@ -16,8 +16,8 @@ export const SEO_EXPECTATIONS = [
   },
   {
     "url": "https://www.mbfinishtech.com/products",
-    "title": "Automatic Metal Polishing Machinery in India | MB Tech",
-    "description": "Automate your production lines with high-output sheet, pipe, and tank polishing machines made in India. Download direct machinery catalogues from MB Tech now."
+    "title": "Stainless Steel Polishing Machines | MB Finishing",
+    "description": "Automatic stainless steel polishing machines for tanks, dish ends, pipes, sheets and utensils. No.4, hairline and mirror finishes, made in Pune, India."
   },
   {
     "url": "https://www.mbfinishtech.com/products/category/tank",
@@ -61,8 +61,8 @@ export const SEO_EXPECTATIONS = [
   },
   {
     "url": "https://www.mbfinishtech.com/clients",
-    "title": "Industrial Surface Finishing Applications | MB Tech India",
-    "description": "Deliver Ra 0.2 micron mirror finishes across pharmaceutical tanks, dairy vessels, and automotive parts with automated buffing lines engineered for your plant."
+    "title": "MB Finish Tech Clients | Trusted Polishing Machines",
+    "description": "See the manufacturers who trust MB Finish Tech for tank, pipe, sheet and utensil polishing machines. 35+ years, 200+ projects and ISO 9001:2015 quality."
   },
   {
     "url": "https://www.mbfinishtech.com/application",
@@ -127,27 +127,27 @@ export const SEO_EXPECTATIONS = [
   {
     "url": "https://www.mbfinishtech.com/products/sp1500b-heavy-duty-sheet-polisher",
     "title": "SP1500B Heavy Duty Stainless Steel Sheet Polishing Machine",
-    "description": "Produce No.4 satin and hairline finishes on wide stainless steel and aluminium plates with the heavy-duty SP1500B sheet polishing system made in India."
+    "description": "SP1500B heavy duty sheet polishing machine for No.4 satin & hairline finish on SS sheets up to 1550 mm wide. 25 kW, 2–6 heads. Made in Pune. Get a quote."
   },
   {
     "url": "https://www.mbfinishtech.com/products/sp1200b-automatic-sheet-buffing-machine",
-    "title": "SP1200 Heavy Duty Sheet Buffing Machine | MB Finish Tech",
-    "description": "Deliver uniform surface finishes across wide stainless steel and aluminium plates. Equip your sheet metal production facility with the SP1200 buffing system."
+    "title": "SP1200B Automatic Sheet Buffing Machine for SS & Aluminium",
+    "description": "SP1200B automatic buffing machine for SS & aluminium sheets up to 1250 mm wide. 15 kW, 2–6 heads, VFD feed, Ra ≤ 0.4 µm. Made in Pune by MB Finish Tech."
   },
   {
     "url": "https://www.mbfinishtech.com/products/sp600b-compact-sheet-polisher",
-    "title": "SP600B Wet Sheet Polishing Machine | MB Finish Tech India",
-    "description": "Eliminate factory dust and heat warp with the SP600B enclosed wet sheet polishing machine. Engineered in India for high-precision stainless steel finishing."
+    "title": "SP600B Compact Sheet Polishing Machine – Dust-Free, 600mm",
+    "description": "SP600B compact, fully enclosed sheet polishing machine for SS & alloy sheets up to 600 mm. Dust-free wet grinding, 7.5 kW, 2–6 heads. Made in India."
   },
   {
     "url": "https://www.mbfinishtech.com/products/manual-belt-trolley-polishing-machine",
-    "title": "TBP300-2H Trolley Type Plate Polishing Machine | MB Tech",
-    "description": "Polish flat plates, MS sheets, and aluminium sections with the TBP300-2H double-head trolley polisher. Heavy-duty build designed for industrial fabrication."
+    "title": "TBP300-2H Trolley Type Manual Belt Polishing Machine",
+    "description": "TBP300-2H double head trolley belt polishing machine for MS & SS flat plates, sheets and aluminium sections. 8.5 kW, pneumatic belt pressure. Made in Pune."
   },
   {
     "url": "https://www.mbfinishtech.com/products/sp300b-wet-sheet-polisher",
-    "title": "SP300 Wet Sheet Polishing Machine for Stainless Steel | MB",
-    "description": "Achieve No.8 mirror and No.4 satin finishes on stainless steel, copper, and brass plates with the SP300 wet belt sheet polishing machine built in India."
+    "title": "SP300B Wet Sheet Polishing Machine | MB Finish Tech India",
+    "description": "Eliminate factory dust and heat warp with the SP300B enclosed wet sheet polishing machine. Engineered in India for high-precision stainless steel finishing."
   },
   {
     "url": "https://www.mbfinishtech.com/products/vb150-vacuum-bed-sheet-polisher",
@@ -216,23 +216,23 @@ export const SEO_EXPECTATIONS = [
   },
   {
     "url": "https://www.mbfinishtech.com/blog/surface-roughness-ra-grit-stainless-steel-finishes",
-    "title": "Surface Roughness Explained: Ra, Grit & SS Finishes",
-    "description": "Surface roughness explained: what Ra means, how grit numbers map to Ra, and how No.4, hairline & No.8 stainless steel finishes compare. By MB Finish Tech."
+    "title": "Surface Roughness Ra Explained: Grit & SS Finish Chart",
+    "description": "What surface roughness Ra means, how grit numbers map to No. 4, hairline and mirror finishes, and which Ra values food and pharma equipment need."
   },
   {
     "url": "https://www.mbfinishtech.com/blog/electropolishing-vs-mechanical-polishing",
-    "title": "Electropolishing vs Mechanical Polishing: Which to Use",
-    "description": "Electropolishing vs mechanical polishing for stainless steel: how each works, strengths, and which to choose by application. Guide by MB Finish Tech."
+    "title": "Electropolishing vs Mechanical Polishing for SS Equipment",
+    "description": "Electropolishing vs mechanical polishing compared: how each works, what each removes, ASME BPE needs and which suits your stainless steel equipment."
   },
   {
     "url": "https://www.mbfinishtech.com/blog/pharma-dairy-tank-finishing-standards",
-    "title": "Pharma & Dairy Tank Finishing: 3-A & ASME BPE Guide",
-    "description": "How to meet 3-A, ASME BPE and hygienic surface standards on pharma & dairy tanks: Ra requirements, welds, dish ends and verification. By MB Finish Tech."
+    "title": "Pharma & Dairy Tank Finishing: 3-A and ASME BPE Guide",
+    "description": "Ra limits under 3-A, EHEDG and ASME BPE for pharma and dairy tanks, where tanks fail inspection, a finishing workflow and what a polishing machine needs."
   },
   {
     "url": "https://www.mbfinishtech.com/blog/polishing-machine-roi-automation-payback",
-    "title": "Polishing Machine ROI: When Does Automation Pay Off?",
-    "description": "When does an automatic polishing machine pay off? A clear ROI framework covering labour, rework, throughput and payback. Guide by MB Finish Tech."
+    "title": "Automatic Polishing Machine Payback: Worked Example",
+    "description": "Work out the payback of an automatic polishing machine with a simple formula, a worked example and an ROI worksheet built from your own shop numbers."
   }
 ];
 

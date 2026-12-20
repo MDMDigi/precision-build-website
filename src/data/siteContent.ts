@@ -12,6 +12,7 @@ import tpm1500TankPolisher from "@/assets/tpm1500-tank-polisher.png";
 import tpm3000TankPolisher from "@/assets/tpm3000-tank-polisher.png";
 import piop2000DuctPolisher from "@/assets/piop2000-duct-polisher.png";
 import cg150bSingleHead from "@/assets/cg150b-single-head.png";
+import projectPolishing from "@/assets/project-polishing.jpg";
 
 export type Product = {
   id: string;
@@ -33,7 +34,7 @@ export const products: Product[] = [
     name: "TPM4500-SDX Tank & Dishend Polishing Machine",
     usp: "1st company to successfully develop Tank polishing in India",
     image: tpm4500TankPolisher,
-    description: "Our flagship heavy-duty tank polishing system designed for automatic internal (ID) and external (OD) polishing of storage tanks, processing vessels, and chemical reactors. Employs a pneumatically loaded, dual-axis tracking arm.",
+    description: "Our largest tank polishing system, built for internal and external (ID/OD) finishing of large storage tanks, process vessels and chemical reactors. A pneumatically loaded, dual-axis arm holds contact pressure steady along the shell and dish ends, giving a uniform Ra across welds and seams on heavy-wall vessels.",
     specs: {
       "Model Designation": "TPM-4500SDX (Column & Boom)",
       "Spindle Motor Power": "3.7 kW / 5 HP",
@@ -55,7 +56,7 @@ export const products: Product[] = [
     name: "TPM3000-SD Tank & Dishend Polishing Machine",
     usp: "Dual-axis automatic arm path tracking designed for elliptical & torispherical dish ends",
     image: tpm3000TankPolisher,
-    description: "B2B workhorse built specifically to polish tank heads, torispherical, elliptical, and flat dish ends. Features dynamic pneumatic pressure tracking to avoid thin-spotting metal walls.",
+    description: "Designed around tank heads. Dual-axis path tracking follows torispherical, elliptical and flat dish end profiles, while dynamic pneumatic pressure control prevents thin spots on curved surfaces. A practical choice for fabricators who polish dish ends in volume and need the same finish from crown to knuckle.",
     specs: {
       "Model Designation": "TPM-3000SD (Dished Head Polishing)",
       "Spindle Motor Power": "3.7 kW / 5 HP",
@@ -76,7 +77,7 @@ export const products: Product[] = [
     name: "TPM1500-SD Tank & Dishend Polishing Machine",
     usp: "Medium gantry dual-axis system with HMI interface for tanks up to 1.5m diameter",
     image: tpm1500TankPolisher,
-    description: "Advanced medium-capacity tank polishing system designed for automatic internal (ID) and external (OD) polishing of storage tanks and chemical reactors. Ideal for medium-sized vessels.",
+    description: "A medium gantry machine with HMI control and dual-axis movement, sized for tanks and vessels up to 1.5 m diameter. Operators set polishing parameters on the touch panel and repeat them batch after batch, which suits growing tank fabricators handling mid-size ID and OD work.",
     specs: {
       "Model Designation": "TPM-1500SD (Gantry Boom)",
       "Spindle Motor Power": "2.2 kW / 3 HP",
@@ -98,7 +99,7 @@ export const products: Product[] = [
     name: "PIOP2000 Duct Polishing Machine",
     usp: "Compact beauty to finish the small tanks in ID & OD applications",
     image: piop2000DuctPolisher,
-    description: "The Compact beauty to finish the small tanks in ID & OD applications used in Ducts, Dairy, beverage, Pharma equipments. Heavy duty motor and enhanced polishing head assures to get the Matt & Mirror finish.",
+    description: "A compact ID and OD polisher for small tanks, ducts and short vessels where a large gantry will not fit. Widely used on dairy, beverage and pharma equipment, it gives matt or mirror finishes on inside and outside surfaces while taking up very little floor space.",
     specs: {
       "Model Designation": "PIOP2000",
       "Spindle Motor Power": "5.5 kW / 7.5 HP",
@@ -117,10 +118,10 @@ export const products: Product[] = [
   {
     id: "cg150b-single-head-round-pipe-polishing-machine",
     category: "pipe",
-    name: "CG15OB Centerless Round Pipe Polishing Machine",
+    name: "CG150B Centerless Round Pipe Polishing Machine",
     usp: "Simultaneous single-stage grinding and polishing for rapid, mirror-grade round pipes",
     image: cg150bSingleHead,
-    description: "High-speed centerless finishing system designed for continuous external (OD) polishing of round tubes, bars, and pipes. Features a single high-performance polishing head to achieve a high-quality finish.",
+    description: "A single-head centerless machine for continuous OD grinding and polishing of round tubes, pipes and bars. Workpieces feed straight through without centres or chucking, so long lengths move quickly from a rough surface to a bright or mirror finish. Well suited to SS pipe and tube producers.",
     specs: {
       "Model Designation": "CG-150B-L1 (Single Head Centerless)",
       "Spindle Motor Power": "3.7 kW / 5 HP",
@@ -138,10 +139,10 @@ export const products: Product[] = [
   {
     id: "cg150w-double-head-pipe-polisher",
     category: "pipe",
-    name: "CG15OW-2H Centerless Round Pipe Polishing Machine",
+    name: "CG150W-2H Centerless Round Pipe Polishing Machine",
     usp: "Simultaneous dual-stage grinding and polishing for rapid, mirror-grade round pipes",
     image: cg150DoubleHead,
-    description: "High-speed centerless finishing system designed for continuous external (OD) polishing of round tubes, bars, and pipes. Features independent motor controls for each polishing station to achieve a rough-cut and final polish in a single pass.",
+    description: "The double-head version of our centerless pipe polisher. Two stations with independent motor control work in sequence: the first removes surface defects, the second produces the mirror finish. Rough-cut and final polish happen in a single pass, cutting handling time on high-volume tube lines.",
     specs: {
       "Model Designation": "CG-150W-2H (Double Head Centerless)",
       "Spindle Motor Power": "3.7 kW / 5 HP",
@@ -162,8 +163,8 @@ export const products: Product[] = [
     category: "sheet",
     name: "SP1500B Sheet Polishing Machine",
     usp: "Wide belt sander for large sheets of SS, M.S., Aluminium & copper",
-    image: sp1200bSheetPolisher,
-    description: "Continuous inline sheet feed polishing machine. Designed to produce No.4 Satin, Hairline on stainless steel, brass, and aluminum sheets. Can have combination heads from 2 to 6 heads inline.",
+    image: projectPolishing,
+    description: "A heavy-duty wide belt polishing machine for sheets up to 1500 mm wide. Configurable with 2 to 6 inline heads, it produces No.4 satin and hairline finishes on stainless steel, brass and aluminium sheets in one continuous feed, making it a fit for service centres and large sheet fabricators.",
     specs: {
       "Model Designation": "SP1500B",
       "Spindle Motor Power": "25 kW / 30 HP (Total power)",
@@ -185,7 +186,7 @@ export const products: Product[] = [
     name: "SP1200 Heavy-Duty Sheet Polishing Machine",
     usp: "Wide belt sander for large sheets of SS, M.S., Aluminium & copper",
     image: sp1200bSheetPolisher,
-    description: "Continuous inline sheet feed polishing machine. Designed to produce No.4 Satin, Hairline on stainless steel, brass, and aluminum sheets. Can have combination heads from 2 to 6 heads inline.",
+    description: "An industrial buffing machine and satin finisher for sheets up to 1200 mm wide, running both operations in one continuous inline pass. Its heavy-duty frame is built for long production runs, so appliance, panel and kitchen equipment makers working in mid-width sheet get a steady, repeatable finish.",
     specs: {
       "Model Designation": "SP1200",
       "Spindle Motor Power": "15 kW / 20 HP (Total power)",
@@ -204,10 +205,10 @@ export const products: Product[] = [
   {
     id: "sp600b-compact-sheet-polisher",
     category: "sheet",
-    name: "SP600B Sheet Polishing Machine",
-    usp: "Enclosed wet-grinding wide belt sander for dust-free, cool-running sheet finishing",
+    name: "SP600B Compact Sheet Polishing Machine",
+    usp: "Compact wide belt sheet polisher for smaller workshops, job shops and precision batches",
     image: sp600wWetPolisher,
-    description: "A premium, fully enclosed wide belt polishing machine designed for high-precision finishing of stainless steel and alloy sheets. Can be integrated as multiple head combination from 2 to 6 heads inline.",
+    description: "A compact wide belt sheet polisher made for smaller workshops, job shops and precision batches. It needs far less floor space than a full-size line yet keeps the consistent, inline finish of a belt machine. A sensible first step for units moving from hand polishing to machine finishing.",
     specs: {
       "Model Designation": "SP600B",
       "Spindle Motor Power": "7.5 kW / 10 HP (Total power)",
@@ -229,7 +230,7 @@ export const products: Product[] = [
     name: "TBP300-2H Trolley Type Polishing Machine",
     usp: "Double-head trolley system for heavy sheet metal & flat plates",
     image: walkBehindSheetPolisher,
-    description: "Advanced double-head trolley type polishing machine designed to grind and polish MS/SS flats, aluminium sections, sheets, punched, and blanked sheets. Easy to guide manually with pneumatic belt pressure control.",
+    description: "A manually guided, double-head trolley polisher for heavy plates, flats, MS sheets and aluminium sections. Pneumatic belt pressure keeps contact force even while the operator moves the trolley across the workpiece, so large or awkward parts get a uniform finish without a conveyor line.",
     specs: {
       "Model Designation": "TBP300-2H (Double Head Trolley)",
       "Spindle Motor Power": "8.5 kW / 11.5 HP",
@@ -249,10 +250,10 @@ export const products: Product[] = [
   {
     id: "sp300b-wet-sheet-polisher",
     category: "sheet",
-    name: "SP300 Sheet Polishing Machine",
-    usp: "Can have combination heads from 2 to 6 heads inline",
+    name: "SP300B Wet Sheet Polishing Machine",
+    usp: "Enclosed wet-grinding belt polisher for dust-free, cool-running sheet finishing",
     image: flatbarConveyorPolisher,
-    description: "Continuous inline sheet feed polishing machine. Designed to produce No.4 Satin, Hairline, or No.8 Mirror finishes on stainless steel, brass, and aluminum sheets. Can have combination heads from 2 to 6 heads inline.",
+    description: "An enclosed wet-grinding belt polisher. Coolant flows over the belt while it works, holding dust at the source and keeping the sheet cool, which limits heat marks and distortion on stainless steel. A good choice where shop-floor dust control and a clean, cool-running finish both matter.",
     specs: {
       "Model Designation": "SP300",
       "Spindle Motor Power": "5.5 kW / 7.5 HP",
@@ -271,10 +272,10 @@ export const products: Product[] = [
   {
     id: "vb150-vacuum-bed-sheet-polisher",
     category: "sheet",
-    name: "VB150 Sheet Polishing Machine",
-    usp: "Can have combination heads from 2 to 6 heads inline",
+    name: "VB150 Vacuum Bed Sheet Polishing Machine",
+    usp: "Inline multi-head sheet polisher with vacuum bed for thin sheets",
     image: flatbarConveyorPolisherComparison,
-    description: "Continuous inline sheet feed polishing machine. Designed to produce No.4 Satin, Hairline, or No.8 Mirror finishes on stainless steel, brass, and aluminum sheets. Can have combination heads from 2 to 6 heads inline.",
+    description: "An inline multi-head sheet polisher with a vacuum bed that holds thin sheets flat during polishing. Because the sheet cannot lift or ripple under the belts, thin stainless and aluminium sheets come out with an even finish, free of warping, edge marks and costly rework.",
     specs: {
       "Model Designation": "SP100",
       "Spindle Motor Power": "3.7 kW / 5 HP",
@@ -297,7 +298,7 @@ export const products: Product[] = [
     name: "UPM-120B Automatic Utensil Polishing Machine",
     usp: "High-efficiency automated polishing for kitchenware, cookware and utensils",
     image: manualBeltPolisher,
-    description: "Specialized automatic polishing machine designed for high-efficiency mirror polishing of stainless steel and aluminum cookware, pots, pans, utensils, and hollowware. Features multi-axis head movement for uniform surface quality.",
+    description: "An automatic SS buffing machine with multi-axis head movement for mirror polishing SS and aluminium cookware. It handles pots, pans, bowls and hollowware along repeatable buffing paths, helping utensil manufacturers raise output and keep the mirror finish consistent on every piece in a batch.",
     specs: {
       "Model Designation": "UPM-120B (Automatic Utensil)",
       "Spindle Motor Power": "5.5 kW / 7.5 HP",
