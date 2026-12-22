@@ -68,8 +68,12 @@ const blogLastModMap = {
   "centerless-vs-conventional-pipe-polishing-machines": "2026-11-20",
   "surface-roughness-ra-grit-stainless-steel-finishes": "2026-11-24",
   "electropolishing-vs-mechanical-polishing": "2026-11-24",
-  "pharma-dairy-tank-finishing-standards": "2026-11-24",
-  "polishing-machine-roi-automation-payback": "2026-11-24",
+  "pharma-dairy-tank-finishing-standards": "2026-12-09",
+  "polishing-machine-roi-automation-payback": "2026-12-09",
+  "failed-ra-inspection-stainless-steel-polishing-causes": "2026-12-22",
+  "electropolishing-stainless-steel-process-defects-checklist": "2026-12-22",
+  "repolishing-dairy-pharma-tanks-refinishing": "2026-12-22",
+  "manual-to-automatic-polishing-rollout-plan": "2026-12-22",
 };
 
 const blogRoutes = blogIds.map((id) => {

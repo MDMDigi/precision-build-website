@@ -7,13 +7,21 @@ import { blogPosts } from "@/data/blogContent";
 
 // Simple inline markdown formatting function
 const formatInlineMarkdown = (text: string) => {
+  const renderLink = (label: string, url: string) => {
+    const isInternal = url.startsWith("/") || url.startsWith("https://www.mbfinishtech.com") || url.startsWith("http://www.mbfinishtech.com");
+    if (isInternal) {
+      return `<a href="${url}" class="text-primary hover:underline font-semibold">${label}</a>`;
+    }
+    return `<a href="${url}" target="_blank" rel="noopener noreferrer" class="text-primary hover:underline font-semibold">${label}</a>`;
+  };
+
   let html = text;
   // Ensure space before markdown link if preceded by a word or punctuation without space
-  html = html.replace(/([a-zA-Z0-9,.?])\[([^\]]+)\]\(([^)]+)\)/g, '$1 <a href="$3" class="text-primary hover:underline font-semibold">$2</a>');
+  html = html.replace(/([a-zA-Z0-9,.?])\[([^\]]+)\]\(([^)]+)\)/g, (_, ch, label, url) => `${ch} ${renderLink(label, url)}`);
   // Bold **text**
   html = html.replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>");
   // Markdown links [text](url)
-  html = html.replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" class="text-primary hover:underline font-semibold">$1</a>');
+  html = html.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_, label, url) => renderLink(label, url));
   // LaTeX / inline math formulas $Formula$
   html = html.replace(/\$(.*?)\$/g, '<code class="bg-[#faf6ed] text-stone-850 px-1 py-0.5 rounded font-mono text-xs font-bold">$1</code>');
   return html;

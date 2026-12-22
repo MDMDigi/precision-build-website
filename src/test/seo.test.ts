@@ -233,12 +233,32 @@ export const SEO_EXPECTATIONS = [
     "url": "https://www.mbfinishtech.com/blog/polishing-machine-roi-automation-payback",
     "title": "Automatic Polishing Machine Payback: Worked Example",
     "description": "Work out the payback of an automatic polishing machine with a simple formula, a worked example and an ROI worksheet built from your own shop numbers."
+  },
+  {
+    "url": "https://www.mbfinishtech.com/blog/failed-ra-inspection-stainless-steel-polishing-causes",
+    "title": "Failed Ra Inspection? 9 Causes of High Roughness on SS",
+    "description": "Why stainless steel parts fail an Ra inspection: skipped grits, worn belts, uneven pressure, welds and measurement errors, with a troubleshooting routine."
+  },
+  {
+    "url": "https://www.mbfinishtech.com/blog/electropolishing-stainless-steel-process-defects-checklist",
+    "title": "Electropolishing Stainless Steel: Steps, Defects, Checklist",
+    "description": "How electropolishing stainless steel works, what causes frosting, gas streaks, pits and burns, and 12 questions to ask your electropolishing vendor."
+  },
+  {
+    "url": "https://www.mbfinishtech.com/blog/repolishing-dairy-pharma-tanks-refinishing",
+    "title": "Re-Polishing Dairy & Pharma Tanks: When and How to Refinish",
+    "description": "Signs a dairy or pharma tank needs re-polishing, how to handle rouge and pitting, options from repassivation to full re-polish, and how to requalify it."
+  },
+  {
+    "url": "https://www.mbfinishtech.com/blog/manual-to-automatic-polishing-rollout-plan",
+    "title": "Manual to Automatic Polishing: A 90-Day Rollout Plan",
+    "description": "A practical 90-day plan to move from manual to automatic polishing: site prep, commissioning, recipes, operator training, ramp-up and the KPIs to track."
   }
 ];
 
 describe("SEO Expectations Verification", () => {
-  it("should have exactly 46 target URLs", () => {
-    expect(SEO_EXPECTATIONS.length).toBe(46);
+  it("should have exactly 50 target URLs", () => {
+    expect(SEO_EXPECTATIONS.length).toBe(50);
   });
 
   it("should find every expected title and meta description present in codebase files", () => {
